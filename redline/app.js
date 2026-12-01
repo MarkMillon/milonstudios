@@ -203,6 +203,11 @@ class Viewer {
         this.ov.setAttribute("viewBox", `0 0 ${this.w} ${this.h}`);
         this.fitted = false; this.fitIfNeeded(); res();
       };
+      let tries = 0;
+      this.img.onerror = () => {
+        if (++tries <= 2) setTimeout(() => { this.img.src = src + "?t=" + Date.now(); }, 600 * tries);
+        else { toast("Couldn't load a preview. Please try again."); res(); }
+      };
       this.img.src = src + "?t=" + Date.now();
     });
   }
