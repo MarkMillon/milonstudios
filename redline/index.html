@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline — electrical redlines to DWG</title>
+<meta name="description" content="Upload your base electrical CAD and the marked-up sheet. Redline turns the markups into real blocks, circuits and demo changes, and hands back a drawing that opens in AutoCAD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/redline/"><span class="logo-mark"></span>Redline</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#output">Output</a>
+      <a class="btn btn-sm" href="app.html">Open Redline</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span>Electrical redlines → CAD</div>
+      <h1>Your markups,<br><span class="red">drafted.</span></h1>
+      <p class="lede">Drop in the base electrical drawing and the marked-up sheet. Redline reads the clouds, callouts and red pen, places real devices and circuits on the right layers, and hands back a CAD file your drafter opens straight in AutoCAD. Nothing to install.</p>
+      <div class="cta">
+        <a class="btn btn-lg" href="app.html">Convert a sheet <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <ul class="chips">
+        <li>Bluebeam &amp; PDF markups</li><li>Scans &amp; photos</li><li>Opens in AutoCAD</li><li>Nothing to install</li>
+      </ul>
+    </div>
+
+    <figure class="demo" aria-label="A redline cloud turning into CAD receptacles">
+      <div class="demo-bar"><span></span><span></span><span></span><em>E-101 · First floor power plan</em></div>
+      <svg viewBox="0 0 560 380" class="sheet">
+        <defs>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" class="hatch"/>
+          </pattern>
+        </defs>
+        <!-- architecture -->
+        <g class="arch">
+          <rect x="30" y="30" width="500" height="320"/>
+          <line x1="290" y1="30" x2="290" y2="350"/>
+          <line x1="30" y1="200" x2="200" y2="200"/>
+          <path d="M200 200 a40 40 0 0 1 40 40" class="door"/>
+          <rect x="30" y="30" width="500" height="10" fill="url(#hatch)" stroke="none"/>
+          <text x="140" y="120" class="room">OPEN OFFICE</text>
+          <text x="140" y="134" class="room sub">101</text>
+          <text x="390" y="200" class="room">CONFERENCE</text>
+          <text x="390" y="214" class="room sub">102</text>
+        </g>
+        <!-- existing devices -->
+        <g class="exist">
+          <g transform="translate(90 340)"><circle r="6"/><line x1="-2.5" y1="-5" x2="-2.5" y2="5"/><line x1="2.5" y1="-5" x2="2.5" y2="5"/></g>
+          <g transform="translate(220 340)"><circle r="6"/><line x1="-2.5" y1="-5" x2="-2.5" y2="5"/><line x1="2.5" y1="-5" x2="2.5" y2="5"/></g>
+        </g>
+
+        <!-- redline layer -->
+        <g class="redline">
+          <path class="cloud" d="M330 52 q10 -14 22 0 q10 -14 22 0 q10 -14 22 0 q10 -14 22 0 q10 -14 22 0 q10 -14 22 0 q14 8 0 20 q14 10 0 22 q-10 14 -22 0 q-10 14 -22 0 q-10 14 -22 0 q-10 14 -22 0 q-10 14 -22 0 q-10 14 -22 0 q-14 -10 0 -22 q-14 -10 0 -20z"/>
+          <text x="330" y="112" class="hand">(3) DUPLEX REC — CKT LP-1 14</text>
+          <path class="x" d="M206 326 l28 28 M234 326 l-28 28"/>
+          <text x="244" y="330" class="hand">REMOVE</text>
+          <path class="run" d="M120 60 C 120 150, 60 150, 50 190"/>
+          <text x="58" y="58" class="hand">GFCI</text>
+          <text x="22" y="214" class="hand small">HR → LP-1</text>
+        </g>
+
+        <!-- cad result layer -->
+        <g class="cad">
+          <g class="dev" transform="translate(350 64)"><circle r="7"/><line x1="-3" y1="-6" x2="-3" y2="6"/><line x1="3" y1="-6" x2="3" y2="6"/><text x="10" y="-8">LP-1 14</text></g>
+          <g class="dev" transform="translate(410 64)"><circle r="7"/><line x1="-3" y1="-6" x2="-3" y2="6"/><line x1="3" y1="-6" x2="3" y2="6"/><text x="10" y="-8">LP-1 14</text></g>
+          <g class="dev" transform="translate(470 64)"><circle r="7"/><line x1="-3" y1="-6" x2="-3" y2="6"/><line x1="3" y1="-6" x2="3" y2="6"/><text x="10" y="-8">LP-1 14</text></g>
+          <g class="dev" transform="translate(120 60)"><circle r="7"/><line x1="-3" y1="-6" x2="-3" y2="6"/><line x1="3" y1="-6" x2="3" y2="6"/><text x="-8" y="20" class="tag">GFI</text></g>
+          <path class="wire" d="M357 64 Q 380 52 403 64 M417 64 Q 440 52 463 64"/>
+          <path class="wire" d="M120 67 C 120 150, 60 150, 50 190"/>
+          <path class="wire" d="M50 190 l9 -2 M50 190 l2 -9"/>
+          <g class="demo-dev" transform="translate(220 340)"><circle r="6"/><line x1="-2.5" y1="-5" x2="-2.5" y2="5"/><line x1="2.5" y1="-5" x2="2.5" y2="5"/></g>
+        </g>
+      </svg>
+      <figcaption>
+        <span class="state s1"><i class="pip red"></i>Redlines read</span>
+        <span class="state s2"><i class="pip ink"></i>CAD placed · E-POWR · E-POWR-CIRC · E-DEMO</span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="how" class="section">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From marked-up sheet to drafted DWG in four steps.</h2>
+    <ol class="steps">
+      <li>
+        <span class="num">01</span>
+        <h3>Upload</h3>
+        <p>The base electrical drawing (DWG or DXF) and the redlined sheet: a Bluebeam or Acrobat PDF, or a scan or phone photo of red pen.</p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Align</h3>
+        <p>Click two matching points, like grid intersections or building corners, on the sheet and the drawing. Redline works out scale, rotation and offset.</p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>Review</h3>
+        <p>Every markup becomes a line item: what it is, how many, which circuit. Fix anything before it touches the drawing.</p>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <h3>Export</h3>
+        <p>Download the updated drawing with real blocks, circuits and demo changes on standard E- layers.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="section alt">
+  <div class="wrap">
+    <p class="kicker">Built for electrical</p>
+    <h2>It reads redlines the way a drafter does.</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9"/><line x1="12.5" y1="10" x2="12.5" y2="22"/><line x1="19.5" y1="10" x2="19.5" y2="22"/></svg></div>
+        <h3>Real devices, not pictures</h3>
+        <p>Receptacles, GFCIs, switches, fixtures, J-boxes, data and panels go in as blocks with circuit attributes. Your office's own blocks win when the names match.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 32"><path d="M6 24 C 6 12, 26 20, 26 8"/><path d="M26 8 l-6 1 M26 8 l-1 6"/></svg></div>
+        <h3>Circuits and home runs</h3>
+        <p>Runs become arcs and polylines on the circuit layer, home runs get arrows, and "CKT LP-1 12" lands as a tag.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 32"><path d="M8 8 l16 16 M24 8 l-16 16"/></svg></div>
+        <h3>Demo without deleting</h3>
+        <p>Clouded "REMOVE" items move to E-DEMO, dashed. Nothing in your base drawing is erased, so every change is easy to check.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="3"/><path d="M11 16 l4 4 l7 -9"/></svg></div>
+        <h3>Nothing guessed silently</h3>
+        <p>Markups it can't read stay on a review layer with a note, right where they were drawn. You decide, not the software.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 32"><path d="M6 22 l6 -6 l5 4 l9 -10"/><circle cx="26" cy="10" r="2"/></svg></div>
+        <h3>Scans and photos too</h3>
+        <p>No Bluebeam? Red pen on a printed set works. Redline finds the ink and reads it.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 32 32"><path d="M16 5 l3 7 l7 1 l-5 5 l1 8 l-6 -4 l-6 4 l1 -8 l-5 -5 l7 -1z"/></svg></div>
+        <h3>AI only where it helps</h3>
+        <p>Typed callouts and Bluebeam tools are read by rules, instantly and for free. Only handwriting and unclear symbols go to the model, batched and cached.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="output" class="section">
+  <div class="wrap output">
+    <div>
+      <p class="kicker">What you get back</p>
+      <h2>A drawing that follows your standards.</h2>
+      <p class="lede small">Layers follow the US National CAD Standard. Symbols are scaled to plot at 1/8" at the sheet's scale. Every block carries its circuit.</p>
+    </div>
+    <div class="layers">
+      <div class="layer"><i style="--c:#e5484d"></i><code>E-POWR</code><span>Receptacles, J-boxes, disconnects</span></div>
+      <div class="layer"><i style="--c:#e5484d"></i><code>E-POWR-CIRC</code><span>Branch circuits and home runs</span></div>
+      <div class="layer"><i style="--c:#f5d90a"></i><code>E-LITE</code><span>Fixtures, exit signs</span></div>
+      <div class="layer"><i style="--c:#f5d90a"></i><code>E-LITE-SWCH</code><span>Switches, dimmers, sensors</span></div>
+      <div class="layer"><i style="--c:#3dd6d0"></i><code>E-COMM</code><span>Data and telephone outlets</span></div>
+      <div class="layer"><i style="--c:#8b8d98"></i><code>E-DEMO</code><span>Removed items, dashed</span></div>
+      <div class="layer"><i style="--c:#ff8b3e"></i><code>E-ANNO-RDLN</code><span>Anything left for review</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-in">
+    <h2>Stop redrawing redlines by hand.</h2>
+    <a class="btn btn-lg" href="app.html">Convert your first sheet <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo small"><span class="logo-mark"></span>Redline</span>
+    <span class="muted">Electrical redlines to CAD. DWG is a format of Autodesk, Inc.; Redline is not affiliated with Autodesk.</span>
+  </div>
+</footer>
+</body>
+</html>
